@@ -1,7 +1,7 @@
 name: libredb-studio
 services:
   libredb-studio:
-    image: libredb/libredb-studio:1.3.0
+    image: libredb/libredb-studio:2.9.0
     container_name: libredb-studio
     restart: unless-stopped
     ports:
@@ -81,8 +81,8 @@ x-casaos:
   author: libredb
   category: Developer
   description:
-    en_US: LibreDB Studio is an open-source (MIT), self-hosted SQL IDE. It provides a modern web-based interface to connect to forty-one database engines (PostgreSQL, MySQL, Oracle, Db2, SQL Server, MongoDB, Redis, ClickHouse, Cassandra, Elasticsearch, Prometheus, Apache Kafka, Neo4j, Qdrant, Milvus, InfluxDB, etcd and more), browse schemas, and write and run queries from any browser on your LAN. Some are read-only because their own SQL is. Druid, Elasticsearch and OpenSearch have no `UPDATE` and no `CREATE TABLE` at all. Several more are read-only by construction. Data is stored locally in a SQLite database, so everything stays under your control.
-    zh_CN: LibreDB Studio 是一款开源（MIT）的自托管 SQL IDE。它提供现代化的基于 Web 的界面，支持连接 41 种数据库引擎（PostgreSQL、MySQL、Oracle、Db2、SQL Server、MongoDB、Redis、ClickHouse、Cassandra、Elasticsearch、Prometheus、Apache Kafka、Neo4j、Qdrant、Milvus、InfluxDB、etcd 等），浏览架构，并可通过局域网中的任意浏览器编写和运行查询。其中一部分（如 Druid、Elasticsearch、OpenSearch）为只读，因为它们自身的 SQL 完全没有 `UPDATE`，也没有 `CREATE TABLE`；另有数种出于设计为只读。数据本地存储于 SQLite 数据库中，一切尽在您的掌控之中。
+    en_US: LibreDB Studio is an open-source (MIT), self-hosted SQL IDE. It provides a modern web-based interface to connect to more than forty database engines (PostgreSQL, MySQL, Oracle, Db2, SQL Server, MongoDB, Redis, ClickHouse, Cassandra, Elasticsearch, Prometheus, Apache Kafka, Neo4j, Qdrant, Milvus, InfluxDB, etcd and more), browse schemas, and write and run queries from any browser on your LAN. Some are read-only because their own SQL is. Druid, Elasticsearch and OpenSearch have no `UPDATE` and no `CREATE TABLE` at all. Several more are read-only by construction. Data is stored locally in a SQLite database, so everything stays under your control.
+    zh_CN: LibreDB Studio 是一款开源（MIT）的自托管 SQL IDE。它提供现代化的基于 Web 的界面，支持连接 40 多种数据库引擎（PostgreSQL、MySQL、Oracle、Db2、SQL Server、MongoDB、Redis、ClickHouse、Cassandra、Elasticsearch、Prometheus、Apache Kafka、Neo4j、Qdrant、Milvus、InfluxDB、etcd 等），浏览架构，并可通过局域网中的任意浏览器编写和运行查询。其中一部分（如 Druid、Elasticsearch、OpenSearch）为只读，因为它们自身的 SQL 完全没有 `UPDATE`，也没有 `CREATE TABLE`；另有数种出于设计为只读。数据本地存储于 SQLite 数据库中，一切尽在您的掌控之中。
   developer: libredb
   icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/LibreDBStudio/icon.svg
   screenshot_link:
@@ -99,21 +99,27 @@ x-casaos:
   index: /
   scheme: http
   port_map: "3016"
-  version: "1.3.0"
-  update_at: "2026-11-12"
+  version: "2.9.0"
+  update_at: "2027-01-01"
   release_notes:
     en_US: |-
-      - Updates LibreDB Studio to 1.3.0. MCP and the read-only agent now reach most of the engines Studio connects to, and each MCP token gets a tool list of its own.
-      - Every engine now records what Studio can write, so read-only means the same thing in the connection form, the seed file and the agent.
-      - Action required: an OPC UA seed connection must declare `agentReadRoots`. Until it does, agents and MCP no longer read it.
-      - Where Studio has no write path, the connection form shows a fixed Read-only label instead of a toggle, and a stored `readOnly: true` there is dropped on the connection's next save.
-      - A seed connection can carry a separate `agentUser` and `agentPassword`, so agent mode and MCP run under a narrower login than the seed's own.
+      - Updates LibreDB Studio to 2.9.0.
+      - Before you update, back up the app's data folder, /DATA/AppData/libredb-studio/data. From 2.0.0 on, saved passwords are stored in a form that 1.x cannot read, so going back needs that backup.
+      - After you update, sign in again before you create an MCP token.
+      - If a connection no longer opens, check its SSL / TLS setting. A connection that names no TLS mode is now opened with a verified certificate wherever the engine offers it, and a SQL Server connection without encryption needs the mode "disable".
+      - An OPC UA seed connection must declare `agentReadRoots`. Until it does, agents and MCP do not read it.
+      - An administrator can set the AI model, the agent, MCP and the limits under Admin, Settings, without a restart.
+      - The connection dialog can list the databases of a PostgreSQL, MySQL, SQL Server, MongoDB or ClickHouse server, and large results need less memory.
+      - All notes: https://github.com/libredb/libredb-studio/releases
     zh_CN: |-
-      - 将 LibreDB Studio 更新至 1.3.0。MCP 和只读代理现在覆盖 Studio 所连接的大多数引擎，并且每个 MCP 令牌都有自己的工具列表。
-      - 每个引擎现在都会记录 Studio 的写入范围，因此只读在连接表单、种子文件和代理中含义一致。
-      - 需要操作：OPC UA 种子连接必须声明 `agentReadRoots`。在声明之前，代理和 MCP 不再读取该连接。
-      - 在 Studio 没有写入路径的引擎上，连接表单显示固定的 Read-only 标签而不是开关，并且该处已保存的 `readOnly: true` 会在下次保存连接时被移除。
-      - 种子连接可以单独携带 `agentUser` 和 `agentPassword`，使代理模式和 MCP 以比种子本身更窄的登录身份运行。
+      - 将 LibreDB Studio 更新至 2.9.0。
+      - 更新前请备份应用的数据目录 /DATA/AppData/libredb-studio/data。从 2.0.0 起，已保存的密码以 1.x 无法读取的格式存储，因此回退到旧版本需要该备份。
+      - 更新后，请先重新登录，再创建 MCP 令牌。
+      - 如果某个连接无法打开，请检查其 SSL / TLS 设置。未指定 TLS 模式的连接现在会在引擎支持时验证证书；未加密的 SQL Server 连接需要将模式设为 “disable”。
+      - OPC UA 种子连接必须声明 `agentReadRoots`。在声明之前，代理和 MCP 不会读取该连接。
+      - 管理员可以在 Admin 的 Settings 页面中设置 AI 模型、代理、MCP 和各项限制，无需重启。
+      - 连接对话框可以列出 PostgreSQL、MySQL、SQL Server、MongoDB 或 ClickHouse 服务器上的数据库，并且读取大型结果所需的内存更少。
+      - 全部说明：https://github.com/libredb/libredb-studio/releases
   website: https://libredb.org
   repo: https://github.com/libredb/libredb-studio
   support: https://github.com/libredb/libredb-studio/issues
